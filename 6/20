@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Return &mdash; A Willamette Valley Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italiana&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #14181a;
+  --ink-soft: #2f3a3d;
+  --paper: #f3f1e9;
+  --paper-warm: #e9e5d6;
+  --paper-deep: #dcd6c2;
+  --fir: #1f3a2f;
+  --fir-deep: #122418;
+  --fir-bright: #2f5a44;
+  --rain: #4a6670;
+  --gold: #a98b54;
+  --gold-bright: #cBa35a;
+  --moss: #6b7340;
+  --berry: #6e2436;
+  --shadow: 0 1px 3px rgba(20, 24, 26, 0.08), 0 8px 24px rgba(20, 24, 26, 0.06);
+  --shadow-deep: 0 4px 12px rgba(20, 24, 26, 0.12), 0 24px 48px rgba(20, 24, 26, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Paper + mist texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(74, 102, 112, 0.05) 0%, transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(31, 58, 47, 0.04) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+::selection { background: var(--fir); color: var(--paper); }
+
+/* === NAV === */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 3rem;
+  backdrop-filter: blur(20px);
+  background: rgba(243, 241, 233, 0.85);
+  border-bottom: 1px solid rgba(20, 24, 26, 0.08);
+}
+
+.nav-mark {
+  font-family: 'Italiana', serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.18em;
+  color: var(--fir);
+}
+
+.nav-links { display: flex; gap: 2.25rem; list-style: none; }
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--fir); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--fir);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+@media (max-width: 880px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 3rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 968px) {
+  .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2rem; }
+}
+
+.hero-overline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--fir);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.2s forwards;
+}
+.hero-overline::before { content: ''; width: 3rem; height: 1px; background: var(--fir); }
+
+.hero-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1.2s 0.4s forwards;
+}
+.hero-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--fir);
+  display: block;
+  font-size: 0.32em;
+  margin-top: 0.75rem;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.hero-deck {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 30rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 1.2s 0.6s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fadeUp 1.2s 0.8s forwards;
+}
+.hero-meta-item span {
+  display: block;
+  font-family: 'Italiana', serif;
+  font-size: 1.4rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--fir);
+  margin-top: 0.5rem;
+}
+
+.hero-visual {
+  position: relative;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.5s 0.8s forwards;
+}
+.hero-circle {
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  border: 1px solid var(--fir);
+  border-radius: 50%;
+  animation: rotate 70s linear infinite;
+}
+.hero-circle::before {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--fir);
+  border-radius: 50%;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+}
+.hero-circle-text { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-circle-text text {
+  font-family: 'Inter', sans-serif;
+  font-size: 4.4px;
+  letter-spacing: 0.38em;
+  fill: var(--ink-soft);
+  text-transform: uppercase;
+}
+.hero-emblem { width: 62%; aspect-ratio: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+.hero-emblem svg { width: 100%; height: 100%; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* === SECTION SHELL === */
+.section-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--fir);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-eyebrow::before, .section-eyebrow::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--fir);
+  opacity: 0.3;
+  max-width: 4rem;
+}
+.section-eyebrow.left::before { display: none; }
+
+.section-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.4rem, 5vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  max-width: 40rem;
+}
+.section-deck {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 38rem;
+  line-height: 1.6;
+  margin-bottom: 4rem;
+}
+.section-deck.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-header.center { text-align: center; }
+.section-header.center .section-eyebrow { justify-content: center; }
+.section-header.center .section-title { margin-left: auto; margin-right: auto; }
+
+/* === INTRO / VALLEY ===*/
+.valley {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
+  padding: 7rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 768px) { .valley { padding: 4rem 1.5rem; } }
+
+.valley-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+@media (max-width: 968px) { .valley-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+.valley-content p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+}
+.valley-content p strong { color: var(--fir); font-weight: 500; }
+.valley-content .dropcap::first-letter {
+  font-family: 'Italiana', serif;
+  font-size: 4rem;
+  float: left;
+  line-height: 0.85;
+  margin: 0.25rem 0.75rem 0 0;
+  color: var(--fir);
+}
+
+.valley-facts { margin-top: 2rem; }
+.vfact {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(20, 24, 26, 0.1);
+}
+.vfact-key {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  width: 7rem;
+  flex-shrink: 0;
+}
+.vfact-val { font-size: 1rem; color: var(--ink-soft); font-style: italic; }
+.vfact-val strong { font-style: normal; color: var(--ink); font-weight: 500; }
+
+.valley-svg-wrap {
+  background: var(--paper);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(20, 24, 26, 0.08);
+  position: relative;
+}
+.valley-svg-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid var(--gold);
+  opacity: 0.25;
+  pointer-events: none;
+}
+.valley-svg { width: 100%; height: auto; display: block; }
+
+/* === MAP === */
+.map-section {
+  background: var(--fir-deep);
+  color: var(--paper);
+  padding: 7rem 3rem;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.map-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 15%, rgba(203, 163, 90, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 75% 85%, rgba(74, 102, 112, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.map-section .section-eyebrow { color: var(--gold-bright); }
+.map-section .section-eyebrow::before, .map-section .section-eyebrow::after { background: var(--gold-bright); }
+.map-section .section-title { color: var(--paper); }
+.map-section .section-deck { color: rgba(243, 241, 233, 0.72); }
+
+.map-container { max-width: 1100px; margin: 0 auto; position: relative; }
+
+.map-svg-wrap {
+  position: relative;
+  background: rgba(243, 241, 233, 0.03);
+  padding: 2rem;
+  border: 1px solid rgba(203, 163, 90, 0.25);
+}
+.map-svg { width: 100%; height: auto; display: block; }
+
+.map-marker { cursor: pointer; transition: all 0.3s ease; }
+.map-marker:hover .marker-circle { fill: var(--gold-bright); r: 11; }
+.map-marker:hover .marker-pulse { opacity: 0.6; r: 28; }
+.map-marker:hover .marker-label { fill: var(--gold-bright); }
+.marker-pulse { animation: pulse 3.5s ease-out infinite; transform-origin: center; }
+@keyframes pulse { 0% { r: 12; opacity: 0.5; } 100% { r: 30; opacity: 0; } }
+
+.map-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(243, 241, 233, 0.04);
+  border-left: 3px solid var(--gold);
+}
+.legend-num { font-family: 'Italiana', serif; font-size: 1.7rem; color: var(--gold-bright); }
+.legend-text { font-size: 0.95rem; color: rgba(243, 241, 233, 0.72); }
+.legend-text strong { display: block; color: var(--paper); font-weight: 500; margin-bottom: 0.15rem; }
+.legend-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.05em;
+}
+
+/* === STOPS === */
+.stops {
+  background: var(--paper);
+  padding: 6rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 768px) { .stops { padding: 4rem 1.5rem; } }
+
+.stop {
+  max-width: 1200px;
+  margin: 0 auto 7rem;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 4rem;
+  align-items: start;
+  position: relative;
+}
+.stop:last-of-type { margin-bottom: 0; }
+.stop.flip { grid-template-columns: 1.3fr 1fr; }
+.stop.flip .stop-content { order: -1; }
+
+@media (max-width: 968px) {
+  .stop, .stop.flip { grid-template-columns: 1fr; gap: 2rem; }
+  .stop.flip .stop-content { order: 0; }
+}
+
+.stop-visual {
+  position: sticky;
+  top: 6rem;
+  aspect-ratio: 4/5;
+  background: var(--fir-deep);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+@media (max-width: 968px) { .stop-visual { position: relative; top: 0; aspect-ratio: 4/3; } }
+
+.stop-visual-inner {
+  position: absolute;
+  inset: 1.5rem;
+  border: 1px solid rgba(203, 163, 90, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  color: var(--paper);
+}
+.stop-mark {
+  font-family: 'Italiana', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.stop-illust { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; }
+.stop-illust svg { width: 70%; max-width: 240px; height: auto; filter: drop-shadow(0 0 20px rgba(203, 163, 90, 0.2)); }
+.stop-stamp { text-align: right; font-family: 'Cormorant Garamond', serif; }
+.stop-stamp-num { font-family: 'Italiana', serif; font-size: 3.6rem; line-height: 1; color: var(--gold-bright); display: block; }
+.stop-stamp-label { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(243, 241, 233, 0.6); margin-top: 0.5rem; }
+
+.stop-content { padding-top: 1rem; }
+.stop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(20, 24, 26, 0.1);
+}
+.stop-name {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.stop-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--fir);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.stop-prose { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; line-height: 1.7; color: var(--ink-soft); margin-bottom: 1.2rem; }
+.stop-prose strong { color: var(--ink); font-weight: 500; }
+.stop-prose .dropcap::first-letter {
+  font-family: 'Italiana', serif;
+  font-size: 3.8rem;
+  float: left;
+  line-height: 0.85;
+  margin: 0.25rem 0.7rem 0 0;
+  color: var(--fir);
+}
+
+.stop-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2.5rem 0;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(20, 24, 26, 0.1);
+  border-bottom: 1px solid rgba(20, 24, 26, 0.1);
+}
+.stat { text-align: center; padding: 0 0.75rem; border-right: 1px solid rgba(20, 24, 26, 0.1); }
+.stat:last-child { border-right: none; }
+.stat-num { font-family: 'Italiana', serif; font-size: 2rem; color: var(--fir); line-height: 1; margin-bottom: 0.5rem; display: block; }
+.stat-label { font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* pour list */
+.pours { margin: 2rem 0; }
+.pours-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.pour {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed rgba(20, 24, 26, 0.18);
+}
+.pour:last-child { border-bottom: none; }
+.pour-name { font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; color: var(--ink); font-weight: 500; }
+.pour-note { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
+
+.tasting-card {
+  background: var(--paper-warm);
+  padding: 2rem;
+  margin-top: 2rem;
+  border-left: 3px solid var(--gold);
+}
+.tasting-card-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.tasting-card-time { font-family: 'Italiana', serif; font-size: 1.4rem; color: var(--ink); margin-bottom: 1rem; }
+.tasting-card-detail { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--ink-soft); font-style: italic; }
+.tasting-card-tip {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(20, 24, 26, 0.2);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.tasting-card-tip strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fir);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* === MEAL CARDS === */
+.meals {
+  background: var(--paper-warm);
+  padding: 6rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 768px) { .meals { padding: 4rem 1.5rem; } }
+.meals-inner { max-width: 1200px; margin: 0 auto; }
+.meal-block { margin-bottom: 4rem; }
+.meal-block:last-child { margin-bottom: 0; }
+.meal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.meal-when {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.meal-title { font-family: 'Italiana', serif; font-size: 1.9rem; color: var(--ink); }
+.meal-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--ink-soft); margin-bottom: 2rem; }
+
+.meal-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 768px) { .meal-options { grid-template-columns: 1fr; } }
+
+.opt {
+  background: var(--paper);
+  padding: 1.75rem;
+  border-top: 2px solid var(--fir);
+  position: relative;
+}
+.opt-pick {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.opt-name { font-family: 'Italiana', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.1; }
+.opt-desc { font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+.opt-tag {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rain);
+}
+
+/* === SCHEDULE === */
+.schedule {
+  background: var(--fir-deep);
+  color: var(--paper);
+  padding: 7rem 3rem;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.schedule::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(203, 163, 90, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(74, 102, 112, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.schedule .section-eyebrow { color: var(--gold-bright); }
+.schedule .section-eyebrow::before, .schedule .section-eyebrow::after { background: var(--gold-bright); }
+.schedule .section-title { color: var(--paper); }
+.schedule .section-deck { color: rgba(243, 241, 233, 0.72); }
+
+.schedule-grid { max-width: 1100px; margin: 0 auto; position: relative; }
+.schedule-line {
+  position: absolute;
+  left: 50%; top: 1rem; bottom: 1rem;
+  width: 1px;
+  background: rgba(203, 163, 90, 0.3);
+  transform: translateX(-50%);
+}
+@media (max-width: 768px) { .schedule-line { left: 1.5rem; } }
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+.schedule-item:last-child { margin-bottom: 0; }
+@media (max-width: 768px) { .schedule-item { grid-template-columns: auto 1fr; gap: 1.5rem; } }
+
+.schedule-time { text-align: right; padding-right: 2rem; }
+.schedule-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.5rem;
+}
+.schedule-hour { font-family: 'Italiana', serif; font-size: 1.9rem; color: var(--paper); line-height: 1; }
+@media (max-width: 768px) { .schedule-time { display: none; } }
+
+.schedule-dot {
+  width: 14px; height: 14px;
+  background: var(--gold-bright);
+  border-radius: 50%;
+  margin-top: 0.4rem;
+  box-shadow: 0 0 0 4px var(--fir-deep), 0 0 0 5px rgba(203, 163, 90, 0.3);
+}
+.schedule-dot.soft { background: var(--rain); box-shadow: 0 0 0 4px var(--fir-deep), 0 0 0 5px rgba(74, 102, 112, 0.3); }
+@media (max-width: 768px) { .schedule-dot { margin-left: 0.7rem; } }
+
+.schedule-content { padding-left: 2rem; }
+@media (max-width: 768px) { .schedule-content { padding-left: 0.5rem; } }
+.schedule-name { font-family: 'Italiana', serif; font-size: 1.4rem; color: var(--paper); margin-bottom: 0.4rem; }
+@media (max-width: 768px) {
+  .schedule-name { font-size: 1.2rem; }
+  .schedule-content::before {
+    content: attr(data-time);
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 0.5rem;
+  }
+}
+.schedule-desc { font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; font-style: italic; color: rgba(243, 241, 233, 0.72); line-height: 1.5; }
+.schedule-drive {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+}
+
+/* === NOTE STRIP (layers) === */
+.note-strip {
+  background: var(--rain);
+  color: var(--paper);
+  padding: 2.5rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+.note-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+@media (max-width: 768px) { .note-inner { flex-direction: column; text-align: center; gap: 1.25rem; } }
+.note-icon { flex-shrink: 0; }
+.note-icon svg { width: 48px; height: 48px; }
+.note-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.5; }
+.note-text strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--gold-bright);
+}
+
+/* === CLOSING === */
+.closing {
+  background: var(--paper);
+  padding: 8rem 3rem 4rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.closing-mark { font-family: 'Italiana', serif; font-size: 2.6rem; color: var(--fir); margin-bottom: 2rem; }
+.closing-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+}
+.closing-attr {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4rem;
+}
+.closing-meta {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(20, 24, 26, 0.1);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.closing-meta-item span {
+  display: block;
+  font-family: 'Italiana', serif;
+  font-size: 1.2rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--fir);
+  margin-top: 0.5rem;
+}
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(2rem); transition: opacity 1s, transform 1s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero-overline, .hero-title, .hero-deck, .hero-meta, .hero-visual { opacity: 1 !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============= NAV ============= -->
+<nav class="nav">
+  <div class="nav-mark">THE RETURN</div>
+  <ul class="nav-links">
+    <li><a href="#valley">The Valley</a></li>
+    <li><a href="#map">Route</a></li>
+    <li><a href="#goodfellow">Goodfellow</a></li>
+    <li><a href="#arabilis">Arabilis</a></li>
+    <li><a href="#table">The Table</a></li>
+    <li><a href="#schedule">The Day</a></li>
+  </ul>
+</nav>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-overline">A Willamette Valley Day &middot; 19 June 2026</div>
+    <h1 class="hero-title">
+      The Return
+      <em>old friends, old vines, and the valley that made us &mdash; back in Oregon for a day among the barrels</em>
+    </h1>
+    <p class="hero-deck">
+      Four who met at the University of Portland, returning to the state where it started. Two winemakers who believe the same thing we do about places worth coming back to: the old roots run deepest.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">Date<span>19 June</span></div>
+      <div class="hero-meta-item">Cellars<span>Two</span></div>
+      <div class="hero-meta-item">Region<span>Willamette</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <svg class="hero-circle-text" viewBox="0 0 200 200">
+        <defs>
+          <path id="circle-text-path" d="M 100, 100 m -94, 0 a 94,94 0 1,1 188,0 a 94,94 0 1,1 -188,0" />
+        </defs>
+        <text>
+          <textPath xlink:href="#circle-text-path">
+            WILLAMETTE VALLEY &middot; PINOT NOIR &middot; CHARDONNAY &middot; M&Eacute;THODE TRADITIONNELLE &middot; OLD VINES, DRY FARMED &middot; A REUNION OF FOUR &middot;
+          </textPath>
+        </text>
+      </svg>
+    </div>
+    <div class="hero-emblem">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#1f3a2f" stroke-width="1.2" fill="none">
+          <!-- Douglas fir silhouette pair framing a glass -->
+          <path d="M 45 150 L 45 60" stroke="#1f3a2f" stroke-width="1"/>
+          <path d="M 45 70 L 32 84 L 58 84 Z M 45 90 L 30 106 L 60 106 Z M 45 112 L 28 130 L 62 130 Z" fill="rgba(31,58,47,0.18)" stroke="#1f3a2f" stroke-width="0.8"/>
+          <path d="M 155 150 L 155 60" stroke="#1f3a2f" stroke-width="1"/>
+          <path d="M 155 70 L 142 84 L 168 84 Z M 155 90 L 140 106 L 170 106 Z M 155 112 L 138 130 L 172 130 Z" fill="rgba(31,58,47,0.18)" stroke="#1f3a2f" stroke-width="0.8"/>
+          <!-- Glass -->
+          <path d="M 78 62 Q 78 104, 100 112 Q 122 104, 122 62 Z" fill="rgba(110,36,54,0.08)"/>
+          <path d="M 82 74 Q 86 100, 100 106 Q 114 100, 118 74 Q 100 82, 82 74 Z" fill="rgba(110,36,54,0.38)" stroke="none"/>
+          <line x1="100" y1="112" x2="100" y2="146"/>
+          <ellipse cx="100" cy="150" rx="22" ry="3"/>
+          <!-- Acorn (Arabilis nod) above glass -->
+          <ellipse cx="100" cy="40" rx="7" ry="9" fill="rgba(169,139,84,0.25)" stroke="#a98b54" stroke-width="0.8"/>
+          <path d="M 93 36 Q 100 30, 107 36" stroke="#6b7340" stroke-width="0.9" fill="none"/>
+          <line x1="100" y1="30" x2="100" y2="25" stroke="#6b7340" stroke-width="0.9"/>
+        </g>
+        <text x="100" y="180" text-anchor="middle" font-family="Italiana, serif" font-size="9" fill="#a98b54" letter-spacing="3">MMXXVI</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============= THE VALLEY ============= -->
+<section id="valley" class="valley">
+  <div class="valley-grid">
+    <div class="valley-content reveal">
+      <div class="section-eyebrow left"><span>Where We Are</span></div>
+      <h2 class="section-title">A valley built for the patient grape</h2>
+      <p class="dropcap">
+        The <strong>Willamette Valley</strong> runs south from Portland between the Coast Range and the Cascades &mdash; a long, cool, green trough that turns out to be one of the best places on earth to grow Pinot Noir and Chardonnay. The growing season is long and gentle; the rains come late; the fruit hangs and hangs, slowly, building aromatics instead of sugar.
+      </p>
+      <p>
+        Both of today's producers farm inside it, but in two different moods. <strong>McMinnville</strong> &mdash; "Mac" to locals &mdash; is the valley's unofficial capital, a walkable downtown of cafes and tasting rooms. Just south sits the <strong>Eola-Amity Hills</strong>, a windier, cooler ridge cut by the <strong>Van Duzer Corridor</strong>, a literal gap in the Coast Range that funnels cold Pacific air over the vines every afternoon. That wind stresses the grapes, thickens their skins, and gives the wines their nervy tension.
+      </p>
+      <p>
+        The thread for the day: <strong>old vines, dry farming, and site</strong>. Neither winery chases power. Both are after transparency &mdash; wine that tastes like the exact patch of ground it came from. Which feels right for a group coming back to its own patch of ground.
+      </p>
+      <div class="valley-facts">
+        <div class="vfact"><div class="vfact-key">The Region</div><div class="vfact-val"><strong>Willamette Valley AVA</strong> &middot; cool-climate, est. 1983</div></div>
+        <div class="vfact"><div class="vfact-key">The Grapes</div><div class="vfact-val">Pinot Noir, Chardonnay, and a rising tide of <strong>sparkling</strong></div></div>
+        <div class="vfact"><div class="vfact-key">The Wind</div><div class="vfact-val">The <strong>Van Duzer Corridor</strong> &mdash; the valley's cooling engine</div></div>
+        <div class="vfact"><div class="vfact-key">The Style</div><div class="vfact-val">Tension over power; transparency over weight</div></div>
+      </div>
+    </div>
+
+    <div class="valley-svg-wrap reveal">
+      <svg class="valley-svg" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dcd6c2" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#dcd6c2" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="460" fill="url(#skyGrad)"/>
+
+        <!-- Coast Range (left) and Cascades (right) as ridge lines -->
+        <path d="M 0 150 Q 60 110, 120 140 T 210 130" fill="none" stroke="#4a6670" stroke-width="1" opacity="0.5"/>
+        <path d="M 210 130 Q 300 115, 360 145 T 420 135" fill="none" stroke="#4a6670" stroke-width="1" opacity="0.5"/>
+
+        <!-- Valley floor rows -->
+        <g stroke="#6b7340" stroke-width="0.6" opacity="0.55">
+          <path d="M 20 250 Q 210 230, 400 250"/>
+          <path d="M 20 272 Q 210 254, 400 272"/>
+          <path d="M 20 294 Q 210 278, 400 294"/>
+          <path d="M 20 316 Q 210 302, 400 316"/>
+          <path d="M 20 338 Q 210 326, 400 338"/>
+          <path d="M 20 360 Q 210 350, 400 360"/>
+        </g>
+
+        <!-- Van Duzer wind arrows (coming from the west / left) -->
+        <g stroke="#4a6670" stroke-width="1.1" fill="none" opacity="0.75">
+          <path d="M 30 200 q 40 -10, 80 0"/>
+          <path d="M 102 195 l 10 5 l -10 5"/>
+          <path d="M 30 215 q 50 -8, 100 0"/>
+          <path d="M 122 210 l 10 5 l -10 5"/>
+        </g>
+        <text x="36" y="188" font-family="Inter, sans-serif" font-size="7" fill="#4a6670" letter-spacing="2">VAN DUZER WINDS</text>
+
+        <!-- Sun low over valley -->
+        <circle cx="300" cy="180" r="16" fill="rgba(203,163,90,0.22)" stroke="#a98b54" stroke-width="0.6"/>
+
+        <!-- Firs dotting the ridge -->
+        <g fill="#1f3a2f" opacity="0.5">
+          <path d="M 60 150 l -6 12 l 12 0 z M 60 158 l -7 13 l 14 0 z"/>
+          <path d="M 360 152 l -6 12 l 12 0 z M 360 160 l -7 13 l 14 0 z"/>
+        </g>
+
+        <!-- Two estate pins -->
+        <g transform="translate(150, 300)">
+          <circle r="6" fill="#1f3a2f" stroke="#f3f1e9" stroke-width="1.5"/>
+          <text x="0" y="-12" font-family="Italiana, serif" font-size="10" fill="#14181a" text-anchor="middle">Goodfellow</text>
+          <text x="0" y="2.5" font-family="Inter, sans-serif" font-size="6.5" font-weight="600" fill="#f3f1e9" text-anchor="middle">1</text>
+        </g>
+        <g transform="translate(228, 348)">
+          <circle r="6" fill="#6e2436" stroke="#f3f1e9" stroke-width="1.5"/>
+          <text x="0" y="20" font-family="Italiana, serif" font-size="10" fill="#14181a" text-anchor="middle">Arabilis</text>
+          <text x="0" y="2.5" font-family="Inter, sans-serif" font-size="6.5" font-weight="600" fill="#f3f1e9" text-anchor="middle">2</text>
+        </g>
+
+        <text x="210" y="430" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11" fill="#2f3a3d" text-anchor="middle">The long green trough between two ranges</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MAP / ROUTE ============= -->
+<section id="map" class="map-section">
+  <div class="map-container">
+    <div class="section-header center reveal">
+      <div class="section-eyebrow"><span>The Route</span></div>
+      <h2 class="section-title">Corvallis, north and back</h2>
+      <p class="section-deck center">
+        A loop that starts and ends at the house: up to Mac for breakfast and the morning cellar, south into the Eola-Amity Hills for the afternoon pour, then home before dinner.
+      </p>
+    </div>
+
+    <div class="map-svg-wrap reveal">
+      <svg class="map-svg" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f3f1e9" stroke-width="0.3" opacity="0.06"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="520" fill="url(#grid2)"/>
+
+        <!-- Compass -->
+        <g transform="translate(730, 70)" opacity="0.8">
+          <circle r="20" fill="none" stroke="#cBa35a" stroke-width="0.6"/>
+          <path d="M 0 -16 L 4 0 L 0 16 L -4 0 Z" fill="#cBa35a" opacity="0.8"/>
+          <text y="-24" font-family="Italiana, serif" font-size="8" fill="#cBa35a" text-anchor="middle">N</text>
+        </g>
+
+        <!-- The route path: Corvallis (bottom) -> McMinnville (top) -> Amity (mid) -> back -->
+        <!-- outbound -->
+        <path d="M 200 440 Q 280 320, 360 180 T 470 110" fill="none" stroke="#cBa35a" stroke-width="2" stroke-dasharray="2 5" opacity="0.85"/>
+        <!-- mcminnville down to amity -->
+        <path d="M 470 110 Q 500 170, 520 240" fill="none" stroke="#cBa35a" stroke-width="2" stroke-dasharray="2 5" opacity="0.85"/>
+        <!-- return amity to corvallis -->
+        <path d="M 520 240 Q 380 340, 200 440" fill="none" stroke="#4a6670" stroke-width="1.6" stroke-dasharray="1 6" opacity="0.55"/>
+
+        <!-- HOME: Corvallis -->
+        <g class="map-marker" transform="translate(200, 440)">
+          <circle class="marker-pulse" r="12" fill="#4a6670" opacity="0.5"/>
+          <circle class="marker-circle" r="8" fill="#4a6670" stroke="#f3f1e9" stroke-width="2"/>
+          <text x="0" y="28" class="marker-label" font-family="Italiana, serif" font-size="14" fill="#f3f1e9" text-anchor="middle">CORVALLIS</text>
+          <text x="0" y="44" font-family="Inter, sans-serif" font-size="7" fill="rgba(243,241,233,0.7)" text-anchor="middle" letter-spacing="2">THE HOUSE &middot; START &amp; END</text>
+          <path d="M -4 1 L 0 -4 L 4 1 L 4 4 L -4 4 Z" fill="#f3f1e9"/>
+        </g>
+
+        <!-- McMinnville -->
+        <g class="map-marker" transform="translate(470, 110)">
+          <circle class="marker-pulse" r="12" fill="#cBa35a" opacity="0.5"/>
+          <circle class="marker-circle" r="8" fill="#cBa35a" stroke="#122418" stroke-width="2"/>
+          <text x="0" y="-16" class="marker-label" font-family="Italiana, serif" font-size="14" fill="#f3f1e9" text-anchor="middle">McMINNVILLE</text>
+          <text x="0" y="-30" font-family="Inter, sans-serif" font-size="7" fill="rgba(243,241,233,0.7)" text-anchor="middle" letter-spacing="2">BREAKFAST &middot; GOODFELLOW &middot; LUNCH</text>
+          <text x="0" y="2.5" font-family="Inter, sans-serif" font-size="7" font-weight="600" fill="#122418" text-anchor="middle">1</text>
+        </g>
+
+        <!-- Amity / Arabilis -->
+        <g class="map-marker" transform="translate(520, 240)">
+          <circle class="marker-pulse" r="12" fill="#6e2436" opacity="0.5"/>
+          <circle class="marker-circle" r="8" fill="#6e2436" stroke="#f3f1e9" stroke-width="2"/>
+          <text x="22" y="0" class="marker-label" font-family="Italiana, serif" font-size="14" fill="#f3f1e9" text-anchor="start">AMITY</text>
+          <text x="22" y="14" font-family="Inter, sans-serif" font-size="7" fill="rgba(243,241,233,0.7)" text-anchor="start" letter-spacing="2">ARABILIS &middot; EOLA-AMITY HILLS</text>
+          <text x="0" y="2.5" font-family="Inter, sans-serif" font-size="7" font-weight="600" fill="#f3f1e9" text-anchor="middle">2</text>
+        </g>
+
+        <!-- drive-time labels along legs -->
+        <text x="300" y="300" font-family="DM Mono, monospace" font-size="9" fill="#cBa35a" text-anchor="middle" transform="rotate(-32 300 300)">~60 MIN</text>
+        <text x="520" y="180" font-family="DM Mono, monospace" font-size="9" fill="#cBa35a" text-anchor="middle">~25 MIN</text>
+        <text x="350" y="370" font-family="DM Mono, monospace" font-size="9" fill="#4a6670" text-anchor="middle" transform="rotate(26 350 370)">~40 MIN HOME</text>
+
+        <!-- scale -->
+        <g transform="translate(60, 480)">
+          <line x1="0" y1="0" x2="80" y2="0" stroke="#f3f1e9" stroke-width="1" opacity="0.6"/>
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="#f3f1e9" stroke-width="1" opacity="0.6"/>
+          <line x1="80" y1="-3" x2="80" y2="3" stroke="#f3f1e9" stroke-width="1" opacity="0.6"/>
+          <text x="40" y="14" font-family="Inter, sans-serif" font-size="7" fill="rgba(243,241,233,0.6)" text-anchor="middle" letter-spacing="1">~15 MI</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="map-legend reveal">
+      <div class="legend-item">
+        <div class="legend-num">&#9670;</div>
+        <div class="legend-text"><strong>The House</strong>Corvallis &middot; NW Hummingbird Dr<div class="legend-time">Depart ~8:00 AM</div></div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-num">1</div>
+        <div class="legend-text"><strong>Goodfellow</strong>McMinnville &middot; 888 NE 8th<div class="legend-time">Tasting 10:00 AM</div></div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-num">2</div>
+        <div class="legend-text"><strong>Arabilis</strong>Amity &middot; 203 5th St<div class="legend-time">Tasting 1:30 PM</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= LAYERS NOTE ============= -->
+<section class="note-strip">
+  <div class="note-inner">
+    <div class="note-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#f3f1e9" stroke-width="1.4">
+        <path d="M24 8 L36 16 L24 24 L12 16 Z" fill="rgba(203,163,90,0.2)"/>
+        <path d="M12 24 L24 32 L36 24" />
+        <path d="M12 32 L24 40 L36 32" />
+      </svg>
+    </div>
+    <div class="note-text">
+      <strong>One thing before you go</strong>
+      Both of these are working wineries, and you'll taste down in the cellar at each. It can run cold among the barrels &mdash; Marcus and the McMahons both recommend it &mdash; so dress in layers and bring a light jacket or sweater. The wine's the same temperature whether or not you're shivering.
+    </div>
+  </div>
+</section>
+
+<!-- ============= STOPS ============= -->
+<section class="stops">
+  <div class="section-header center reveal" style="max-width: 1200px; margin: 0 auto 5rem;">
+    <div class="section-eyebrow"><span>The Two Cellars</span></div>
+    <h2 class="section-title">Who you're tasting with</h2>
+    <p class="section-deck center">
+      Two producers, two temperaments &mdash; one a quiet traditionalist among old-vine sites, the other a pair of scientists chasing precision in the bubbles. Both pour with the people who made the wine.
+    </p>
+  </div>
+
+  <!-- STOP 1: GOODFELLOW -->
+  <article id="goodfellow" class="stop">
+    <div class="stop-visual">
+      <div class="stop-visual-inner">
+        <div class="stop-mark">Cellar I &middot; The Traditionalist</div>
+        <div class="stop-illust">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#cBa35a" stroke-width="1.2">
+              <!-- Warehouse / blue-collar cellar with high sign -->
+              <rect x="50" y="95" width="100" height="70" fill="rgba(203,163,90,0.08)"/>
+              <path d="M 50 95 L 100 70 L 150 95 Z" fill="rgba(203,163,90,0.18)"/>
+              <!-- high sign on building -->
+              <rect x="86" y="80" width="28" height="11" fill="none" stroke="#cBa35a" stroke-width="0.8"/>
+              <text x="100" y="88" font-family="Inter, sans-serif" font-size="5" fill="#cBa35a" text-anchor="middle" letter-spacing="1">GFC</text>
+              <!-- roll door -->
+              <rect x="64" y="120" width="30" height="45" fill="#122418"/>
+              <g stroke="#cBa35a" stroke-width="0.4" opacity="0.6">
+                <line x1="64" y1="130" x2="94" y2="130"/>
+                <line x1="64" y1="140" x2="94" y2="140"/>
+                <line x1="64" y1="150" x2="94" y2="150"/>
+              </g>
+              <!-- door -->
+              <rect x="108" y="132" width="14" height="33" fill="#122418"/>
+              <!-- barrels stacked -->
+              <g transform="translate(150, 140)">
+                <ellipse cx="0" cy="0" rx="11" ry="7" fill="rgba(203,163,90,0.15)" stroke="#cBa35a" stroke-width="0.7"/>
+                <ellipse cx="0" cy="0" rx="5" ry="3.5" fill="none" stroke="#cBa35a" stroke-width="0.5"/>
+                <ellipse cx="0" cy="-13" rx="11" ry="7" fill="rgba(203,163,90,0.15)" stroke="#cBa35a" stroke-width="0.7"/>
+                <ellipse cx="0" cy="-13" rx="5" ry="3.5" fill="none" stroke="#cBa35a" stroke-width="0.5"/>
+              </g>
+              <!-- railroad tracks in foreground (the 'odd spot') -->
+              <g stroke="#cBa35a" stroke-width="0.5" opacity="0.6">
+                <line x1="20" y1="178" x2="180" y2="178"/>
+                <line x1="20" y1="184" x2="180" y2="184"/>
+                <line x1="35" y1="176" x2="35" y2="186"/>
+                <line x1="60" y1="176" x2="60" y2="186"/>
+                <line x1="85" y1="176" x2="85" y2="186"/>
+                <line x1="110" y1="176" x2="110" y2="186"/>
+                <line x1="135" y1="176" x2="135" y2="186"/>
+                <line x1="160" y1="176" x2="160" y2="186"/>
+              </g>
+              <!-- a lone old vine -->
+              <g transform="translate(34, 150)" stroke="#6b7340" stroke-width="1">
+                <line x1="0" y1="0" x2="0" y2="-22"/>
+                <path d="M 0 -8 Q -7 -15, -11 -20" fill="none"/>
+                <path d="M 0 -14 Q 7 -20, 12 -24" fill="none"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="stop-stamp">
+          <span class="stop-stamp-num">I</span>
+          <span class="stop-stamp-label">Old Vines &middot; Dry Farmed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop-content">
+      <div class="stop-meta">
+        <span>Founded 2002</span>
+        <span>Marcus Goodfellow</span>
+        <span>McMinnville</span>
+      </div>
+      <h3 class="stop-name">Goodfellow Family Cellars</h3>
+      <p class="stop-tagline">A passionate winemaker among the barrels &mdash; no cellar door, no pretense.</p>
+
+      <p class="stop-prose dropcap">
+        Marcus Goodfellow has been making wine in the valley since 2002, when he produced <strong>186 bottles</strong> of Pinot Noir and called the project Matello &mdash; "little fool" in Italian. He didn't grow up in a vineyard; he grew up on a farm outside Silverton with goats and blueberries, and learned wine the long way, through apprenticeship rather than a degree.
+      </p>
+      <p class="stop-prose">
+        What he built is one of the valley's quiet gems. Goodfellow is a member of the <strong>Deep Roots Coalition</strong> &mdash; growers committed exclusively to <strong>dry farming</strong>, no irrigation, letting the vines reach down for water. The focus is single-vineyard, old-vine, low-intervention wine meant to age. As one taster put it: the best wines they tried in the region, at half the price of the famous names.
+      </p>
+      <p class="stop-prose">
+        Don't expect a view-deck tasting room. This is a <strong>blue-collar working space</strong> &mdash; Marcus's own words &mdash; and you'll taste in the cellar, among the barrels. That's the appeal. It's wine with the person who made it.
+      </p>
+
+      <div class="stop-stats">
+        <div class="stat"><span class="stat-num">2002</span><span class="stat-label">First vintage</span></div>
+        <div class="stat"><span class="stat-num">186</span><span class="stat-label">Bottles, year one</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Irrigation</span></div>
+      </div>
+
+      <div class="pours">
+        <div class="pours-label">What to look for in the glass</div>
+        <div class="pour"><span class="pour-name">Chardonnay</span><span class="pour-note">&mdash; widely called his most sublime wine; taut, mineral, ageworthy</span></div>
+        <div class="pour"><span class="pour-name">Single-vineyard Pinot Noir</span><span class="pour-note">&mdash; the heart of the house; elegant, structured, site-driven</span></div>
+        <div class="pour"><span class="pour-name">Riesling &amp; sparkling</span><span class="pour-note">&mdash; the quiet surprises worth asking after</span></div>
+      </div>
+
+      <div class="tasting-card">
+        <div class="tasting-card-label">Your Visit</div>
+        <div class="tasting-card-time">Friday 19 June &middot; 10:00 AM</div>
+        <div class="tasting-card-detail">
+          888 NE 8th &mdash; it's an odd spot. The Grain Station brewpub sits in the middle of a big parking lot; Goodfellow is at the back, toward the railroad tracks, behind Spa Bliss and next to Brittan. Look for the sign high up on the building.
+        </div>
+        <div class="tasting-card-tip">
+          <strong>Conversation Starter</strong>
+          Tell him the Wine Berserkers board sent you &mdash; he's proud of his presence there and it's how this all connects. Ask why he dry farms, what the old vines give him that young ones can't, and whether there's anything still in barrel worth pulling a sample of.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STOP 2: ARABILIS -->
+  <article id="arabilis" class="stop flip">
+    <div class="stop-visual">
+      <div class="stop-visual-inner">
+        <div class="stop-mark">Cellar II &middot; The Scientists</div>
+        <div class="stop-illust">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#cBa35a" stroke-width="1.2">
+              <!-- Sparkling bottle with rising bead + acorn motif -->
+              <path d="M 92 70 L 92 50 Q 92 44, 100 42 Q 108 44, 108 50 L 108 70 Q 116 84, 116 110 L 116 160 Q 116 168, 108 168 L 92 168 Q 84 168, 84 160 L 84 110 Q 84 84, 92 70 Z" fill="rgba(110,36,54,0.12)" stroke="#cBa35a" stroke-width="1"/>
+              <!-- label -->
+              <rect x="86" y="120" width="28" height="26" fill="none" stroke="#cBa35a" stroke-width="0.6"/>
+              <!-- acorn on label -->
+              <ellipse cx="100" cy="132" rx="4" ry="5" fill="rgba(169,139,84,0.4)" stroke="#cBa35a" stroke-width="0.5"/>
+              <path d="M 96 129 Q 100 126, 104 129" stroke="#cBa35a" stroke-width="0.5" fill="none"/>
+              <!-- rising bubbles -->
+              <g fill="#cBa35a" opacity="0.8">
+                <circle cx="100" cy="100" r="1.6"/>
+                <circle cx="96" cy="86" r="1.3"/>
+                <circle cx="104" cy="80" r="1.4"/>
+                <circle cx="99" cy="68" r="1.1"/>
+                <circle cx="103" cy="56" r="1.2"/>
+                <circle cx="98" cy="44" r="0.9"/>
+                <circle cx="101" cy="34" r="1"/>
+                <circle cx="97" cy="24" r="0.8"/>
+              </g>
+              <!-- diurnal sun/moon arc (the windswept ridge) -->
+              <path d="M 30 150 Q 60 120, 90 150" fill="none" stroke="#cBa35a" stroke-width="0.5" opacity="0.5"/>
+              <circle cx="30" cy="150" r="5" fill="rgba(203,163,90,0.3)" stroke="#cBa35a" stroke-width="0.5"/>
+              <!-- wind lines over a low hill -->
+              <path d="M 130 60 q 20 -6, 40 0" stroke="#4a6670" stroke-width="0.8" fill="none" opacity="0.7"/>
+              <path d="M 130 70 q 24 -5, 48 0" stroke="#4a6670" stroke-width="0.8" fill="none" opacity="0.7"/>
+              <path d="M 140 150 Q 160 132, 180 150" fill="rgba(107,115,64,0.15)" stroke="#6b7340" stroke-width="0.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="stop-stamp">
+          <span class="stop-stamp-num">II</span>
+          <span class="stop-stamp-label">Two PhDs &middot; M&eacute;thode Traditionnelle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop-content">
+      <div class="stop-meta">
+        <span>Founded 2018</span>
+        <span>Allison &amp; Kenny McMahon</span>
+        <span>Eola-Amity Hills</span>
+      </div>
+      <h3 class="stop-name">Arabilis</h3>
+      <p class="stop-tagline">"Greatness has small beginnings." Two scientists, chasing precision in the bubbles.</p>
+
+      <p class="stop-prose dropcap">
+        Arabilis is the project of <strong>Allison and Kenny McMahon</strong>, a husband-and-wife team with <strong>two PhDs in wine science</strong> between them. The name is Latin for "arable" or "farmable land" &mdash; a nod to their close partnerships with growers and a someday-dream of their own vineyard. The acorn is their emblem, and their mantra.
+      </p>
+      <p class="stop-prose">
+        They make Chardonnay, Pinot Noir, and &mdash; increasingly &mdash; serious <strong>m&eacute;thode traditionnelle sparkling wine</strong>, the same way Champagne is made, with the second fermentation in the bottle. They travel to Champagne to study with the people who do it best, and in 2026 they're <strong>doubling down on sparkling</strong>, disgorging several vintages at once. Kenny keeps tastings fun and unpretentious &mdash; he'll reach for reference points like Sour Patch Kids to describe a wine's acidity.
+      </p>
+      <p class="stop-prose">
+        The recognition is arriving fast: <strong>VinePair named them one of its "15 Winemakers to Watch in 2026,"</strong> and put their 2022 Eola-Amity Hills Pinot Noir on its 50 Best Wines of 2025 list. They source from windswept Eola-Amity sites in the direct path of the Van Duzer Corridor &mdash; which is exactly where that bright, racy acidity comes from.
+      </p>
+
+      <div class="stop-stats">
+        <div class="stat"><span class="stat-num">2</span><span class="stat-label">PhDs in wine</span></div>
+        <div class="stat"><span class="stat-num">'18</span><span class="stat-label">Inaugural vintage</span></div>
+        <div class="stat"><span class="stat-num">15</span><span class="stat-label">VinePair "to watch"</span></div>
+      </div>
+
+      <div class="pours">
+        <div class="pours-label">What to look for in the glass</div>
+        <div class="pour"><span class="pour-name">M&eacute;thode traditionnelle sparkling</span><span class="pour-note">&mdash; the house signature; "wine first, bubbles later"</span></div>
+        <div class="pour"><span class="pour-name">2022 Eola-Amity Hills Pinot Noir</span><span class="pour-note">&mdash; a VinePair 50 Best of 2025 wine</span></div>
+        <div class="pour"><span class="pour-name">Ros&eacute; of Pinot Meunier &amp; Chardonnay</span><span class="pour-note">&mdash; precise, expressive, "sunshine in a glass"</span></div>
+      </div>
+
+      <div class="tasting-card">
+        <div class="tasting-card-label">Your Visit &middot; 20th Anniversary Eola-Amity Hills Tasting</div>
+        <div class="tasting-card-time">Friday 19 June &middot; 1:30 PM</div>
+        <div class="tasting-card-detail">
+          A private seated tasting in the Amity cellar (203 5th St) marking 20 years of the Eola-Amity Hills AVA &mdash; a flight from pre-release sparkling still in tirage, to a new Ros&eacute; of Pinot Meunier, to Chardonnays and Pinot Noir. $40 per person, waived with club signup or a 3-bottle purchase.
+        </div>
+        <div class="tasting-card-tip">
+          <strong>Conversation Starter</strong>
+          Ask Kenny how the Van Duzer wind shows up in the glass, and what made them bet the house on sparkling. With two PhDs in the room, push on the technical side &mdash; dosage, time on lees, disgorgement &mdash; they love it.
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============= THE TABLE (MEALS) ============= -->
+<section id="table" class="meals">
+  <div class="meals-inner">
+    <div class="section-header reveal" style="margin-bottom: 4rem;">
+      <div class="section-eyebrow left"><span>The Table</span></div>
+      <h2 class="section-title">Two meals in Mac</h2>
+      <p class="section-deck">
+        Both bracket the morning tasting, both in downtown McMinnville. Pick when you see the day take shape &mdash; placeholders until you decide.
+      </p>
+    </div>
+
+    <div class="meal-block reveal">
+      <div class="meal-head">
+        <span class="meal-when">~8:45 AM &middot; before Goodfellow</span>
+        <span class="meal-title">Breakfast</span>
+      </div>
+      <p class="meal-sub">Downtown Mac, an easy walk or short hop to 888 NE 8th. Three to choose from &mdash; TBD.</p>
+      <div class="meal-options">
+        <div class="opt">
+          <div class="opt-pick">Local favorite</div>
+          <div class="opt-name">Community Plate</div>
+          <div class="opt-desc">The neighborhood hotspot for breakfast and lunch, right in the heart of downtown. Where locals go.</div>
+          <span class="opt-tag">Downtown &middot; sit-down</span>
+        </div>
+        <div class="opt">
+          <div class="opt-pick">The cozy classic</div>
+          <div class="opt-name">Crescent Cafe</div>
+          <div class="opt-desc">A small, beloved spot on locally sourced ingredients &mdash; famous coffee cake, daily breakfast hash, caramelized banana pancakes. Gets full; it's tiny.</div>
+          <span class="opt-tag">Downtown &middot; arrive early</span>
+        </div>
+        <div class="opt">
+          <div class="opt-pick">Coffee &amp; quick</div>
+          <div class="opt-name">Flag &amp; Wire Coffee Co.</div>
+          <div class="opt-desc">Arguably the best coffee in town &mdash; dial-in americanos and serious latte art. The move if you want to keep it light before tasting.</div>
+          <span class="opt-tag">Coffee &middot; pastries</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-block reveal">
+      <div class="meal-head">
+        <span class="meal-when">~12:00 PM &middot; after Goodfellow, before the drive south</span>
+        <span class="meal-title">Lunch</span>
+      </div>
+      <p class="meal-sub">Something in Mac before the ~25-minute run down to Amity for the 1:30. Three to choose from &mdash; TBD.</p>
+      <div class="meal-options">
+        <div class="opt">
+          <div class="opt-pick">The flavor pick</div>
+          <div class="opt-name">Pura Vida Cocina</div>
+          <div class="opt-desc">Chef Ricardo Ant&uacute;nez's creative Latin American cooking on Third Street. Don't miss the empanadas.</div>
+          <span class="opt-tag">Third St &middot; lunch</span>
+        </div>
+        <div class="opt">
+          <div class="opt-pick">Easy &amp; quick</div>
+          <div class="opt-name">Pizza Capo</div>
+          <div class="opt-desc">Wood-fired pies from Oven and Shaker alums &mdash; a local favorite, and fast enough to keep you on schedule for the afternoon pour.</div>
+          <span class="opt-tag">Wood-fired &middot; casual</span>
+        </div>
+        <div class="opt">
+          <div class="opt-pick">Grab &amp; go</div>
+          <div class="opt-name">Peirano &amp; Daughters</div>
+          <div class="opt-desc">Sandwiches and charcuterie built for a day of tasting &mdash; the move if you'd rather eat light and get on the road to Amity.</div>
+          <span class="opt-tag">Deli &middot; takeaway</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SCHEDULE ============= -->
+<section id="schedule" class="schedule">
+  <div class="section-header center reveal" style="max-width: 1100px; margin: 0 auto 5rem;">
+    <div class="section-eyebrow"><span>One Day, Two Cellars</span></div>
+    <h2 class="section-title">The order of operations</h2>
+    <p class="section-deck center">
+      Built backward from a 10:00 tasting: breakfast first, the morning cellar, lunch, the drive south, and the afternoon pour &mdash; home in time for dinner.
+    </p>
+  </div>
+
+  <div class="schedule-grid">
+    <div class="schedule-line"></div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Friday 19 June</div><div class="schedule-hour">8:00</div></div>
+      <div class="schedule-dot soft"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 8:00">
+        <div class="schedule-name">Depart the house</div>
+        <div class="schedule-desc">Out the door from NW Hummingbird Dr. Coffee for the road.</div>
+        <div class="schedule-drive">CORVALLIS &rarr; McMINNVILLE &middot; ~60 MIN</div>
+      </div>
+    </div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Morning</div><div class="schedule-hour">8:45</div></div>
+      <div class="schedule-dot soft"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 8:45">
+        <div class="schedule-name">Breakfast in Mac</div>
+        <div class="schedule-desc">Community Plate, Crescent Cafe, or Flag &amp; Wire. Keep it on the lighter side &mdash; there's a lot of wine ahead.</div>
+      </div>
+    </div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Cellar I</div><div class="schedule-hour">10:00</div></div>
+      <div class="schedule-dot"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 10:00">
+        <div class="schedule-name">Goodfellow Family Cellars</div>
+        <div class="schedule-desc">In the cellar with Marcus. Old vines, dry farming, single-vineyard Pinot and that sublime Chardonnay. Look for the sign up high, toward the tracks.</div>
+      </div>
+    </div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Midday</div><div class="schedule-hour">12:00</div></div>
+      <div class="schedule-dot soft"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 12:00">
+        <div class="schedule-name">Lunch in Mac</div>
+        <div class="schedule-desc">Pura Vida, Pizza Capo, or a Peirano &amp; Daughters sandwich. Then point the car south.</div>
+        <div class="schedule-drive">McMINNVILLE &rarr; AMITY &middot; ~25 MIN</div>
+      </div>
+    </div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Cellar II</div><div class="schedule-hour">1:30</div></div>
+      <div class="schedule-dot"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 1:30">
+        <div class="schedule-name">Arabilis &middot; 20th Anniversary Tasting</div>
+        <div class="schedule-desc">A seated cellar tasting with the McMahons in Amity &mdash; sparkling in tirage, Ros&eacute; of Pinot Meunier, Chardonnay, Pinot Noir. The Eola-Amity Hills at 20.</div>
+      </div>
+    </div>
+
+    <div class="schedule-item reveal">
+      <div class="schedule-time"><div class="schedule-tag">Late afternoon</div><div class="schedule-hour">3:30</div></div>
+      <div class="schedule-dot soft"></div>
+      <div class="schedule-content" data-time="Fri 19 Jun &middot; 3:30">
+        <div class="schedule-name">Back to the house</div>
+        <div class="schedule-desc">South through the valley to Corvallis, glasses behind you and the afternoon light low over the vines.</div>
+        <div class="schedule-drive">AMITY &rarr; CORVALLIS &middot; ~40 MIN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CLOSING ============= -->
+<section class="closing">
+  <div class="closing-mark">&#10070;</div>
+  <p class="closing-quote">
+    "The best wine is the one you drink with friends." &mdash; and the best ground is the one you keep coming back to.
+  </p>
+  <p class="closing-attr">&mdash; the throughline of the day</p>
+
+  <div class="closing-meta">
+    <div class="closing-meta-item">Reunion of<span>Four</span></div>
+    <div class="closing-meta-item">June<span>MMXXVI</span></div>
+    <div class="closing-meta-item">Cellars<span>Two</span></div>
+  </div>
+</section>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
